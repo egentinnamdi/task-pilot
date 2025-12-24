@@ -22,52 +22,14 @@ import Selector from "@/components/Selector";
 import { ChartLineMultiple } from "@/components/workspace/ChartLineMultiple";
 import { ChartBarMultiple } from "@/components/workspace/ChartBarMultiple";
 import { ChartRadialStacked } from "@/components/workspace/ChartRadialStacked";
+import TopNav from "@/components/workspace/TopNav";
 
 export default function Overview() {
   const { id } = useParams();
   console.log(id);
   return (
     <div className="min-h-screen  py-10 flex flex-col gap-14">
-      <div className="flex justify-between items-center">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Amazon</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Overview</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-        <div className=" flex items-center gap-5 text-gray-500 ">
-          <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale">
-            <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-              <AvatarFallback>CN</AvatarFallback>
-            </Avatar>
-            <Avatar>
-              <AvatarImage
-                src="https://github.com/maxleiter.png"
-                alt="@maxleiter"
-              />
-              <AvatarFallback>LR</AvatarFallback>
-            </Avatar>
-            <Avatar>
-              <AvatarImage
-                src="https://github.com/evilrabbit.png"
-                alt="@evilrabbit"
-              />
-              <AvatarFallback>ER</AvatarFallback>
-            </Avatar>
-          </div>
-          <span>+12</span>
-          <Button className="h-10" variant="outline">
-            <Plus />
-            <span>Add Member</span>
-          </Button>
-        </div>
-      </div>
+      <TopNav />
 
       {/* Task Summary */}
       <div className="flex flex-col gap-7">
