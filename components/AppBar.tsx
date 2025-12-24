@@ -12,7 +12,7 @@ export default function AppBarItem({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center  justify-between">
+    <div className="flex items-center  justify-between ">
       {children}
       <div className="flex justify-around  items-center w-3/5">
         <InputGroup className="h-11 w-2/4">

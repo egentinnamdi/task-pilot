@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import { ChevronsUpDown } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
@@ -18,6 +16,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import {
   ChartPie,
@@ -79,7 +78,7 @@ const data = {
         {
           icon: Fan,
           title: "AI Assistant",
-          url: "#",
+          url: routes.assistant,
         },
         {
           icon: FolderCog,
@@ -99,16 +98,14 @@ const projects = ["Marketing", "Development", "Support"];
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname();
-  console.log(pathname);
   const title = pathname.split("/").at(-1);
   const [isOpen, setIsOpen] = useState(false);
+  const sidebar = useSidebar();
   return (
     <Sidebar {...props}>
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <SidebarHeader className="bg-white">
-          <div className="size-16">
-            <Logo />
-          </div>
+          <Logo />
           <Select>
             <SelectTrigger className="w-full h-10!">
               <SelectValue placeholder="Workspace" />
@@ -125,7 +122,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </SelectContent>
           </Select>
         </SidebarHeader>
-        <SidebarContent className="bg-white">
+        <SidebarContent className="bg-white h-full">
           {/* We create a SidebarGroup for each parent. */}
           {data.navMain.map((item) => (
             <SidebarGroup key={item.title}>
@@ -175,8 +172,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       ) : (
                         <SidebarMenuButton
                           asChild
-                          className="data-[active=true]:text-primary-500"
-                          isActive={title === item.title.toLowerCase()}
+                          onClick={() => sidebar.setOpen(title === "assistant")}
+                          className={cn("data-[active=true]:text-primary-500")}
+                          isActive={pathname === item.url}
                         >
                           <Link href={item.url}>
                             <div className="p-2 border rounded-md">
